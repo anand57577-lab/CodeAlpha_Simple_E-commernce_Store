@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details | AAA Store</title>
+  <link rel="stylesheet" href="/css/style.css?v=compact-product-orders-buy-now">
+</head>
+<body class="product-details-page">
+  <main class="product-details-main">
+    <a class="product-back-link" href="/products.html">← Back to Products</a>
+    <p id="detailsStatus" class="product-details-status" role="status">Loading product...</p>
+
+    <section id="productDetails" class="product-details-card" hidden>
+      <div class="product-details-image-wrap">
+        <img id="productImage" src="" alt="">
+      </div>
+      <div class="product-details-content">
+        <p id="productCategory" class="product-details-category"></p>
+        <h1 id="productName"></h1>
+        <p id="productPrice" class="product-details-price"></p>
+        <p id="productDescription" class="product-details-description"></p>
+        <p id="productStock" class="product-details-stock"></p>
+        <label class="product-quantity-label" for="quantity">Quantity</label>
+        <input id="quantity" type="number" min="1" value="1" inputmode="numeric">
+        <div class="product-details-actions">
+          <button id="addToCartButton" type="button">Add to cart</button>
+          <button id="buyNowButton" type="button" class="button button--secondary">Buy now</button>
+        </div>
+        <p id="cartMessage" class="product-details-message" role="status"></p>
+        <a class="product-view-cart" href="/cart.html">View cart</a>
+      </div>
+    </section>
+  </main>
+  <script src="/js/api.js?v=deployment-audit-assets"></script>
+  <script src="/js/cart.js?v=cart-button-fix"></script>
+  <script src="/js/product-details.js?v=deployment-audit-assets"></script>
+</body>
+</html>

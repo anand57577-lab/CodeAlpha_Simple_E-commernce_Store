@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | AAA Store</title>
+  <link rel="stylesheet" href="/css/style.css?v=delivery-addresses">
+</head>
+<body>
+  <main class="container checkout-page">
+    <a href="/cart.html">← Back to cart</a>
+    <h1>Checkout</h1>
+    <p id="checkoutStatus" role="status"></p>
+
+    <section class="checkout-panel" aria-labelledby="deliveryHeading">
+      <h2 id="deliveryHeading">Delivery address</h2>
+      <label for="addressSelect">Saved addresses</label>
+      <select id="addressSelect" aria-describedby="selectedAddressSummary">
+        <option value="">Select a saved address</option>
+      </select>
+      <p id="selectedAddressSummary" class="address-summary"></p>
+      <div class="checkout-address-actions">
+        <button type="button" id="newAddressButton">Add address</button>
+        <button type="button" id="editAddressButton" class="button button--secondary" disabled>Edit selected</button>
+        <button type="button" id="deleteAddressButton" class="button button--danger" disabled>Delete selected</button>
+      </div>
+      <p id="addressStatus" role="status"></p>
+
+      <form id="addressForm" class="checkout-form" hidden>
+        <h3 id="addressFormHeading">Add delivery address</h3>
+        <div class="checkout-fields">
+          <label>Recipient name<input name="recipientName" autocomplete="name" maxlength="100" required></label>
+          <label>Phone number<input name="phone" type="tel" autocomplete="tel" maxlength="24" required></label>
+          <label class="checkout-field-full">Street address<input name="address" autocomplete="street-address" maxlength="300" required></label>
+          <label>City<input name="city" autocomplete="address-level2" maxlength="100" required></label>
+          <label>State<input name="state" autocomplete="address-level1" maxlength="100" required></label>
+          <label>Postal code<input name="postalCode" autocomplete="postal-code" maxlength="16" required></label>
+          <label>Landmark (optional)<input name="landmark" maxlength="150"></label>
+        </div>
+        <div class="checkout-address-actions">
+          <button type="submit" id="saveAddressButton">Save address</button>
+          <button type="button" id="cancelAddressButton" class="button button--secondary">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <form id="checkoutForm" class="checkout-panel">
+      <h2>Order summary</h2>
+      <section id="orderSummary"></section>
+      <label for="orderNotes">Delivery notes (optional)</label>
+      <textarea id="orderNotes" name="orderNotes" maxlength="500"></textarea>
+      <button type="submit" id="placeOrderButton">Place order</button>
+    </form>
+  </main>
+  <script src="/js/api.js?v=delivery-addresses"></script>
+  <script src="/js/protected-page.js?v=customer-role-boundary"></script>
+  <script src="/js/checkout.js?v=delivery-addresses"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders | AAA Store</title>
+  <link rel="stylesheet" href="/css/style.css?v=orders-product-links-role-boundary">
+</head>
+<body class="orders-page">
+  <main class="orders-main">
+    <header class="orders-header">
+      <div>
+        <p class="orders-eyebrow">Your account</p>
+        <h1>My Orders</h1>
+        <p class="orders-subtitle">Track your purchases and review delivery details.</p>
+      </div>
+      <a class="orders-shop-link" href="/products.html">Continue shopping</a>
+    </header>
+    <p id="ordersStatus" class="orders-status" role="status" aria-live="polite">Loading your orders...</p>
+    <section id="ordersList" class="orders-list" aria-label="Order history"></section>
+  </main>
+  <script src="/js/api.js?v=customer-navigation-fix"></script>
+  <script src="/js/protected-page.js?v=customer-role-boundary"></script>
+  <script src="/js/orders.js?v=orders-product-links-role-boundary"></script>
+</body>
+</html>

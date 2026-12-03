@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | AAA Store</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-auth-page">
+  <main class="admin-auth-card">
+    <a class="admin-auth-brand" href="/">
+      <span>A</span>
+      <strong>AAA Store</strong>
+    </a>
+    <div>
+      <p class="admin-eyebrow">Administrator access</p>
+      <h1>Sign in to dashboard</h1>
+      <p class="admin-auth-copy">Use an authorized administrator account.</p>
+    </div>
+    <form id="adminLoginForm" class="admin-auth-form">
+      <label>Email address<input id="adminEmail" name="email" type="email" autocomplete="username" required></label>
+      <label>Password<input id="adminPassword" name="password" type="password" autocomplete="current-password" required></label>
+      <p id="adminLoginStatus" role="status"></p>
+      <button type="submit">Sign in</button>
+    </form>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/admin-auth.js?v=deployment-audit-assets"></script>
+</body>
+</html>

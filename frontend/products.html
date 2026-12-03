@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discover Products | AAA Store</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="shop-page">
+  <header class="shop-header">
+    <div class="shop-header__inner">
+      <a class="shop-brand" href="/" aria-label="AAA Store home">
+        <span class="shop-brand__mark">A</span>
+        <span>AAA Store</span>
+      </a>
+
+      <form class="shop-search" id="headerSearchForm" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35m1.35-5.15a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"/></svg>
+        <input id="headerSearch" type="search" placeholder="Search products, brands and categories..." autocomplete="off">
+        <button type="button" id="headerSearchClear" aria-label="Clear search" hidden>&times;</button>
+      </form>
+
+      <div class="shop-header__actions">
+        <div class="profile-menu">
+          <button type="button" class="profile-button" id="profileButton" aria-haspopup="menu" aria-expanded="false">
+            <span class="profile-avatar" id="profileAvatar">A</span>
+            <span class="profile-name" id="profileName">Account</span>
+          </button>
+          <div class="profile-dropdown" id="profileDropdown" role="menu" hidden>
+            <div class="profile-summary">
+              <strong id="profileFullName">Guest</strong>
+              <span id="profileEmail"></span>
+            </div>
+            <a href="/orders.html" id="profileOrders" role="menuitem" hidden>My Orders</a>
+            <a href="/admin.html" id="profileAdmin" role="menuitem" hidden>Admin dashboard</a>
+            <a href="/login.html" id="profileSignIn" role="menuitem">Sign in</a>
+            <a href="/register.html" id="profileRegister" role="menuitem">Create account</a>
+            <button type="button" id="logoutButton" role="menuitem" hidden>Logout</button>
+          </div>
+        </div>
+        <a class="cart-button" href="/cart.html" aria-label="Open cart">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L20.5 7H6m5 12.5h.01M18 19.5h.01"/></svg>
+          <span class="cart-label">Cart</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="shop-main">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Shop</span></nav>
+
+    <div class="shop-heading">
+      <div>
+        <h1>Discover Products</h1>
+        <p>Explore our collection.</p>
+      </div>
+      <div class="result-summary">
+        <strong id="productCount">0 products</strong>
+        <span id="searchSummary"></span>
+      </div>
+    </div>
+
+    <div class="shop-toolbar">
+      <button type="button" class="filter-toggle" id="filterToggle">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10m-7 6h4"/></svg>
+        Filters
+      </button>
+      <div class="toolbar-sort">
+        <label for="sortSelect">Sort by</label>
+        <select id="sortSelect">
+          <option value="recommended">Recommended</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="newest">Newest First</option>
+          <option value="name-asc">Name: A to Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="shop-layout">
+      <aside class="filter-sidebar" id="filterSidebar" aria-label="Product filters">
+        <div class="filter-drawer__header">
+          <h2>Filters</h2>
+          <button type="button" id="filterClose" aria-label="Close filters">&times;</button>
+        </div>
+        <div class="filter-panel">
+          <h3>Category</h3>
+          <div id="categoryFilters" class="filter-options"></div>
+        </div>
+        <div class="filter-panel">
+          <h3>Price range</h3>
+          <div class="price-range">
+            <label>Min<input id="minPrice" type="number" min="0" placeholder="0"></label>
+            <span>–</span>
+            <label>Max<input id="maxPrice" type="number" min="0" placeholder="Any"></label>
+          </div>
+        </div>
+        <div class="filter-panel">
+          <h3>Availability</h3>
+          <div class="filter-options">
+            <label><input type="radio" name="availability" value="" checked> All products</label>
+            <label><input type="radio" name="availability" value="in"> In stock</label>
+            <label><input type="radio" name="availability" value="out"> Out of stock</label>
+          </div>
+        </div>
+        <div class="filter-actions">
+          <button type="button" class="filter-clear" id="clearFilters">Clear filters</button>
+          <button type="button" id="applyFilters">Apply filters</button>
+        </div>
+      </aside>
+      <div class="filter-backdrop" id="filterBackdrop"></div>
+
+      <section class="shop-results" aria-label="Products">
+        <div class="active-filters" id="activeFilters"></div>
+        <p id="statusMessage" role="status"></p>
+        <section id="productGrid" class="product-grid"></section>
+        <button type="button" id="loadMore" class="load-more" hidden>Load more</button>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/js/api.js?v=deployment-audit-assets"></script>
+  <script src="/js/cart.js?v=cart-button-fix"></script>
+  <script src="/js/products.js?v=deployment-audit-final-assets-2"></script>
+</body>
+</html>

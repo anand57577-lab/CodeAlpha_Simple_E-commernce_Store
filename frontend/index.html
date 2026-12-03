@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="Discover useful everyday products at AAA Store."
+  >
+  <title>AAA Store | Everyday finds, made eAAAy</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-brand" href="/" aria-label="AAA Store home">
+        <span class="site-brand__mark">A</span>
+        <span>AAA Store</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="site-nav__link site-nav__link--active" href="/">Home</a>
+        <a class="site-nav__link" href="/products.html">Shop</a>
+        <a class="site-nav__link" href="/login.html">Sign in</a>
+        <a class="site-nav__cart" href="/cart.html">
+          Cart <span aria-hidden="true">→</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero__inner">
+        <div class  ="hero__content">
+          <p class="eyebrow">A better way to shop</p>
+
+          <h1>Everyday finds.<br>Made easy.</h1>
+
+          <p class="hero__description">
+            Discover useful products for your everyday life.
+            Find something you love and make it yours.
+          </p>
+
+          <div class="hero__actions">
+            <a class="button hero__button" href="/products.html">
+              Explore products <span aria-hidden="true">→</span>
+            </a>
+            <a class="hero__secondary-link" href="#featured">
+              See featured items
+            </a>
+          </div>
+
+          <div class="hero__note">
+            <span class="hero__note-dot"></span>
+            Simple shopping, from browsing to checkout
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-art__circle"></div>
+          <div class="hero-art__card hero-art__card--back"></div>
+          <div class="hero-art__card hero-art__card--front">
+            <span class="hero-art__sparkle">✦</span>
+            <span class="hero-art__label">YOUR NEXT<br>FAVORITE FIND</span>
+            <span class="hero-art__arrow">↗</span>
+          </div>
+          <div class="hero-art__bubble hero-art__bubble--one">Discover</div>
+          <div class="hero-art__bubble hero-art__bubble--two">Everyday essentials</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-categories section-wrap" aria-labelledby="categoriesTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Browse your way</p>
+          <h2 id="categoriesTitle">Explore categories</h2>
+        </div>
+        <a class="text-link" href="/products.html">
+          View all products <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="category-grid">
+        <a class="category-card category-card--blue" href="/products.html">
+          <span class="category-card__symbol" aria-hidden="true">✦</span>
+          <span class="category-card__text">
+            <strong>Electronics</strong>
+            <span>Explore the collection</span>
+          </span>
+          <span class="category-card__arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="category-card category-card--peach" href="/products.html">
+          <span class="category-card__symbol" aria-hidden="true">◇</span>
+          <span class   ="category-card__text">
+            <strong>Accessories</strong>
+            <span>Explore the collection</span>
+          </span>
+          <span class="category-card__arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="category-card category-card--green" href="/products.html">
+          <span class="category-card__symbol" aria-hidden="true">◈</span>
+          <span class="category-card__text">
+            <strong>Clothing</strong>
+            <span>Explore the collection</span>
+          </span>
+          <span class="category-card__arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="featured-section" id="featured" aria-labelledby="featuredTitle">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Picked for you</p>
+            <h2 id="featuredTitle">Featured products</h2>
+            <p class="section-subtitle">
+              A few finds to get your shopping started.
+            </p>
+          </div>
+
+          <a class="text-link" href="/products.html">
+            Shop all <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <p id="statusMessage" role="status"></p>
+        <section id="featuredGrid" class="product-grid" aria-label="Featured products"></section>
+
+        <div class="featured-footer">
+          <a class="button button--outline" href="/products.html">
+            Browse all products
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits section-wrap" aria-label="Shopping benefits">
+      <div class="benefit">
+        <span class="benefit__icon" aria-hidden="true">✓</span>
+        <div>
+          <h3>Easy to browse</h3>
+          <p>Find products without the fuss.</p>
+        </div>
+      </div>
+
+      <div class="benefit">
+        <span class="benefit__icon" aria-hidden="true">♡</span>
+        <div>
+          <h3>Find your favorites</h3>
+          <p>Discover items for everyday life.</p>
+        </div>
+      </div>
+
+      <div class="benefit">
+        <span class="benefit__icon" aria-hidden="true">→</span>
+        <div>
+          <h3>Simple shopping</h3>
+          <p>Move from product to cart with eAAAe.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <a class="site-brand site-brand--footer" href="/">
+        <span class="site-brand__mark">S</span>
+        <span>AAA Store</span>
+      </a>
+
+      <p>Everyday finds, made easy.</p>
+
+      <div class="site-footer__links">
+        <a href="/products.html">Shop</a>
+        <a href="/cart.html">Cart</a>
+        <a href="/login.html">Sign in</a>
+      </div>
+
+      <small>© <span id="currentYear"></span> AAA Store</small>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/landing-auth.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>

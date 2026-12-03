@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | AAA Store</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css?v=profile-alignment-customer-management">
+</head>
+<body class="admin-page">
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="admin-sidebar__brand">
+      <span>A</span>
+      <strong>AAA Store</strong>
+      <button type="button" id="sidebarClose" aria-label="Close navigation">&times;</button>
+    </div>
+    <nav class="admin-nav" aria-label="Admin navigation">
+      <button type="button" class="admin-nav__item is-active" data-view="overview">Dashboard Overview</button>
+      <button type="button" class="admin-nav__item" data-view="products">Products</button>
+      <button type="button" class="admin-nav__item" data-view="orders">Orders</button>
+      <button type="button" class="admin-nav__item" data-view="customers">Customers</button>
+    </nav>
+    <button type="button" class="admin-sidebar__logout" id="adminLogout">Logout</button>
+  </aside>
+  <div class="admin-backdrop" id="adminBackdrop"></div>
+
+  <div class="admin-shell">
+    <header class="admin-topbar">
+      <button type="button" class="admin-menu-button" id="adminMenu" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="admin-topbar__title">
+        <span>Store administration</span>
+        <strong id="adminPageTitle">Dashboard Overview</strong>
+      </div>
+      <div class="admin-profile" id="adminProfile">
+        <span class="admin-profile__avatar" id="adminAvatar">A</span>
+        <div><strong id="adminName">Administrator</strong><span id="adminEmail"></span></div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div id="adminStatus" class="admin-status" role="status"></div>
+      <section id="overviewView" class="admin-view"></section>
+      <section id="productsView" class="admin-view" hidden></section>
+      <section id="ordersView" class="admin-view" hidden></section>
+      <section id="customersView" class="admin-view" hidden></section>
+    </main>
+  </div>
+
+  <dialog id="productDialog" class="admin-dialog">
+    <form id="productForm" enctype="multipart/form-data">
+      <div class="admin-dialog__header">
+        <div><p class="admin-eyebrow">Product management</p><h2 id="productDialogTitle">Add product</h2></div>
+        <button type="button" id="productDialogClose" aria-label="Close">&times;</button>
+      </div>
+      <input type="hidden" id="productId">
+      <div class="admin-form-grid">
+        <label>Name<input id="productName" name="name" required></label>
+        <label>Category<input id="productCategory" name="category" required></label>
+        <label class="admin-form-full">Description<textarea id="productDescription" name="description" rows="4" required></textarea></label>
+        <label>Price (₹)<input id="productPrice" name="price" type="number" min="0" step="0.01" required></label>
+        <label>Stock quantity<input id="productStock" name="stock" type="number" min="0" step="1" required></label>
+        <label class="admin-form-full">Image<input id="productImage" name="image" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <img id="productImagePreview" class="admin-image-preview" alt="Product image preview" hidden>
+        <label class="admin-form-full">Availability<select id="productActive" name="isActive"><option value="true">Active</option><option value="false">Inactive</option></select></label>
+      </div>
+      <p id="productFormStatus" class="admin-form-status" role="status"></p>
+      <div class="admin-dialog__actions">
+        <button type="button" class="admin-button admin-button--secondary" id="productCancel">Cancel</button>
+        <button type="submit" class="admin-button" id="productSave">Save product</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="detailDialog" class="admin-dialog admin-dialog--wide">
+    <div class="admin-dialog__header">
+      <div><p class="admin-eyebrow">Record details</p><h2 id="detailDialogTitle">Details</h2></div>
+      <button type="button" id="detailDialogClose" aria-label="Close">&times;</button>
+    </div>
+    <div id="detailDialogContent"></div>
+  </dialog>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js?v=deployment-audit-assets"></script>
+</body>
+</html>
